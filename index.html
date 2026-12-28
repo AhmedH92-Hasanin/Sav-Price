@@ -24,6 +24,9 @@ th,td{border:1px solid var(--line);padding:.55rem .3rem}
 th{color:var(--mu);font-size:.85rem}
 td{font-variant-numeric:tabular-nums;direction:ltr}
 .q{background:var(--hl);color:var(--hltx);font-weight:bold;cursor:pointer}
+.q.bad{background:#c62828;color:#fff}
+input.bad{border-color:#c62828;border-width:4px}
+#msg{color:var(--bad);font-weight:bold;text-align:center;margin-top:.5rem}
 #st{font-weight:bold;text-align:center;margin:.7rem 0 0}
 </style>
 </head>
@@ -34,6 +37,7 @@ td{font-variant-numeric:tabular-nums;direction:ltr}
 <section>
 <label for="qty">الكمية (خلية J2)</label>
 <input id="qty" inputmode="decimal" value="62" autocomplete="off">
+<div id="msg" role="alert"></div>
 </section>
 <section>
 <h2>بيانات الإدخال</h2>
@@ -74,6 +78,13 @@ function calc(){
     c2:fmt(q),d2:fmt(D2),e2:e2.toFixed(2),c3:fmt(c3),d3:fmt(D3,2),e3:e3.toFixed(2),
     c4:fmt(c4),d4:fmt(D4,2),e4:e4.toFixed(2),c5:fmt(c3+c4),e5:e5.toFixed(2)};
   for(const k in v)$(k).textContent=ok?v[k]:'—';
+  const frac=n=>ok&&Math.abs(n-Math.round(n))>1e-9;
+  $('j3').classList.toggle('bad',frac(c3));
+  $('j4').classList.toggle('bad',frac(c4));
+  const wrong=frac(c3)||frac(c4);
+  $('qty').classList.toggle('bad',wrong);
+  const lo=Math.floor(q/31)*31;
+  $('msg').textContent=wrong?'الكمية غير صحيحة. أقرب كمية صحيحة: '+(lo?lo+' أو ':'')+(lo+31):'';
   const match=Math.abs(e5-e2)<0.005;
   $('st').textContent=!ok?'أدخل كمية صحيحة':match?'✔ الإجمالي مطابق':'✘ الإجمالي غير مطابق';
   $('st').style.color=ok&&match?'var(--ok)':'var(--bad)';
