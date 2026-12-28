@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حاسبة سافيتو 550084N</title>
+<meta name="claude:search" content="حاسبة لصنف سافيتو 550084N: تكتب الكمية فيتم تقسيمها على سعرين وحساب الإجمالي ومطابقته. صفحة عربية بجداول بسيطة تشبه Excel.">
+<style>
+:root{color-scheme:light;--bg:#f5f6f4;--card:#fff;--tx:#17201a;--mu:#5d6a61;--line:#d5dbd6;--in:#92d050;--intx:#10200a;--hl:#fff59d;--hltx:#222;--ok:#1b7f3b;--bad:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121613;--card:#1b211d;--tx:#eaf0eb;--mu:#a3b0a7;--line:#343d36;--in:#7cb83f;--hl:#5c551a;--hltx:#fff;--ok:#6fd48c;--bad:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121613;--card:#1b211d;--tx:#eaf0eb;--mu:#a3b0a7;--line:#343d36;--in:#7cb83f;--hl:#5c551a;--hltx:#fff;--ok:#6fd48c;--bad:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,Arial,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font-size:1.25rem;margin:.2rem 0}
+p{color:var(--mu);margin:.2rem 0 1rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem;margin-bottom:.8rem}
+h2{font-size:1rem;margin:0 0 .6rem}
+label{display:block;margin-bottom:.4rem}
+input{width:100%;font:bold 1.8rem Tahoma,Arial,sans-serif;text-align:center;padding:.5rem;border:2px solid var(--line);border-radius:8px;background:var(--in);color:var(--intx)}
+table{width:100%;border-collapse:collapse;text-align:center}
+th,td{border:1px solid var(--line);padding:.55rem .3rem}
+th{color:var(--mu);font-size:.85rem}
+td{font-variant-numeric:tabular-nums;direction:ltr}
+.q{background:var(--hl);color:var(--hltx);font-weight:bold;cursor:pointer}
+#st{font-weight:bold;text-align:center;margin:.7rem 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>سافيتو 550084N</h1>
+<p>كود 502132 · معادلات الغراء والترويبة</p>
+<section>
+<label for="qty">الكمية (خلية J2)</label>
+<input id="qty" inputmode="decimal" value="62" autocomplete="off">
+</section>
+<section>
+<h2>بيانات الإدخال</h2>
+<table>
+<thead><tr><th>السطر</th><th>الكمية</th><th>السعر</th></tr></thead>
+<tbody>
+<tr><th>1</th><td class="q" id="j3"></td><td class="q" id="k3"></td></tr>
+<tr><th>2</th><td class="q" id="j4"></td><td class="q" id="k4"></td></tr>
+</tbody>
+</table>
+<p style="margin:.5rem 0 0;font-size:.8rem">اضغط على أي خانة صفراء لنسخ قيمتها.</p>
+</section>
+<section>
+<h2>المطابقة</h2>
+<table>
+<thead><tr><th>البيان</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead>
+<tbody>
+<tr><th>أمر الشراء</th><td id="c2"></td><td id="d2"></td><td id="e2"></td></tr>
+<tr><th>سطر 1</th><td id="c3"></td><td id="d3"></td><td id="e3"></td></tr>
+<tr><th>سطر 2</th><td id="c4"></td><td id="d4"></td><td id="e4"></td></tr>
+<tr><th>مجموع السطرين</th><td id="c5"></td><td></td><td id="e5"></td></tr>
+</tbody>
+</table>
+<div id="st" role="status"></div>
+</section>
+</main>
+<script>
+const D2=1200/62, B3=30/62, B4=32/62, D3=19.36, D4=19.35;
+const $=id=>document.getElementById(id);
+const fmt=(n,d=4)=>String(+n.toFixed(d));
+function calc(){
+  const s=$('qty').value
+    .replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c))
+    .replace(/[٫]/g,'.').replace(/[,٬\s]/g,'');
+  const q=Number(s), ok=s!==''&&isFinite(q)&&q>=0;
+  const c3=q*B3, c4=q*B4, e2=q*D2, e3=c3*D3, e4=c4*D4, e5=e3+e4;
+  const v={j3:fmt(c3),k3:fmt(D3,2),j4:fmt(c4),k4:fmt(D4,2),
+    c2:fmt(q),d2:fmt(D2),e2:e2.toFixed(2),c3:fmt(c3),d3:fmt(D3,2),e3:e3.toFixed(2),
+    c4:fmt(c4),d4:fmt(D4,2),e4:e4.toFixed(2),c5:fmt(c3+c4),e5:e5.toFixed(2)};
+  for(const k in v)$(k).textContent=ok?v[k]:'—';
+  const match=Math.abs(e5-e2)<0.005;
+  $('st').textContent=!ok?'أدخل كمية صحيحة':match?'✔ الإجمالي مطابق':'✘ الإجمالي غير مطابق';
+  $('st').style.color=ok&&match?'var(--ok)':'var(--bad)';
+}
+document.querySelectorAll('.q').forEach(td=>td.onclick=async()=>{
+  const t=td.textContent;
+  try{await navigator.clipboard.writeText(t);td.textContent='تم النسخ';setTimeout(calc,700);}catch(e){}
+});
+$('qty').oninput=calc;
+calc();
+</script>
+</body>
+</html>
